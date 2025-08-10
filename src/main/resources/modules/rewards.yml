@@ -1,0 +1,60 @@
+enabled: true
+module-class: "io.github.nexuskdev.nexuskits.modules.rewards.RewardModule"
+
+# 计时器运行频率（分钟）
+timer-interval-minutes: 1
+
+# ===============================
+# 计时器定义 (Timers)
+# ===============================
+timers:
+  # 计时器ID: total_time
+  # 这个计时器永不重置，代表玩家的总在线时长
+  total_time:
+    reset-period: "NEVER"
+
+  # 计时器ID: daily_time
+  # 这个计时器每天重置
+  daily_time:
+    reset-period: "DAILY"
+
+  # 计时器ID: weekly_time
+  # 这个计时器每周重置
+  weekly_time:
+    reset-period: "WEEKLY"
+
+# ===============================
+# 奖励池定义 (Reward Pools)
+# ===============================
+reward-pools:
+  # 奖励池ID: daily_rewards
+  daily_rewards:
+    timer-id: "daily_time"
+    reset-period: "DAILY"
+    rewards:
+      - id: "daily_15min"
+        time: 15 # 单位是分钟
+        commands:
+          - "eco give {player} 100"
+          - "msg {player} &a你今天满15分钟啦，奖励100金币！"
+
+      - id: "daily_1h"
+        time: 60
+        commands:
+          - "give {player} diamond 3"
+          - "broadcast &b{player} 完成每日1小时在线奖励！"
+
+  # 奖励池ID: rank_rewards
+  rank_rewards:
+    timer-id: "total_time"
+    reset-period: "NEVER"
+    rewards:
+      - id: "rank1"
+        time: 300 # 5小时
+        commands:
+          - "lp user {player} parent add rank1"
+
+# 只在这些服务器上为玩家计时和发放奖励
+# 留空表示在所有服务器上都生效
+enabled-servers:
+  - "survival"

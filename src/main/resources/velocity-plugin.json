@@ -1,0 +1,32 @@
+{
+  "id": "nexuskits",
+  "name": "NexusKit",
+  "version": "1.0.0-SNAPSHOT",
+  "description": "A modular toolkit for Velocity proxies.",
+  "authors": [
+    "Tsingloong611"
+  ],
+  "main": "io.github.nexuskdev.nexuskits.NexusKit",
+  "commands": [
+    {
+      "name": "lobby",
+      "aliases": ["hub"],
+      "description": "Teleports you to the lobby."
+    },
+    {
+      "name": "signin",
+      "aliases": ["checkin"],
+      "description": "Sign in daily to get rewards."
+    },
+    {
+      "name": "signinadmin",
+      "aliases": ["sa"],
+      "description": "Manage player sign-in data."
+    },
+    {
+      "name": "reward",
+      "aliases": ["rewards"],
+      "description": "Check and claim your online time rewards."
+    }
+  ]
+}

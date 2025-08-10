@@ -109,6 +109,10 @@ public class DatabaseManager {
         // 这是我们将用来创建数据表的 SQL 语句。
         // 我们为每个模块的数据表使用前缀，以保持整洁。
         String signInTable = getTableName("signin");
+
+        String playerTimersTable = getTableName("player_timers"); // 新表1
+        String playerRewardsTable = getTableName("player_rewards"); // 新表2
+
         String createSignInTableSQL = "CREATE TABLE IF NOT EXISTS " + signInTable + " (" +
                 "uuid VARCHAR(36) PRIMARY KEY NOT NULL," +
                 "username VARCHAR(16) NOT NULL," +
@@ -117,6 +121,26 @@ public class DatabaseManager {
                 "consecutive_days INT NOT NULL DEFAULT 0" +
                 ");";
 
+        String createPlayerTimersTableSQL = "CREATE TABLE IF NOT EXISTS " + playerTimersTable + " ("
+                + "player_uuid CHAR(36) NOT NULL,"
+                + "timer_id VARCHAR(64) NOT NULL,"
+                + "username VARCHAR(16) NOT NULL," // <--- 新增 username
+                + "seconds_played BIGINT NOT NULL DEFAULT 0,"
+                + "last_update TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,"
+                + "period_start TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+                + "PRIMARY KEY (player_uuid, timer_id)"
+                + ");";
+
+// 玩家奖励领取表
+        String createPlayerRewardsTableSQL = "CREATE TABLE IF NOT EXISTS " + playerRewardsTable + " ("
+                + "player_uuid CHAR(36) NOT NULL,"
+                + "reward_id VARCHAR(64) NOT NULL,"
+                + "pool_id VARCHAR(64) NOT NULL,"
+                + "username VARCHAR(16) NOT NULL," // <--- 新增 username
+                + "last_claim_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,"
+                + "PRIMARY KEY (player_uuid, reward_id, pool_id)"
+                + ");";
+
         // 异步执行，防止阻塞主线程
         plugin.getServer().getScheduler().buildTask(plugin, () -> {
             try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
@@ -124,6 +148,12 @@ public class DatabaseManager {
                 stmt.execute(createSignInTableSQL);
                 plugin.getLogger().info("  -> Table '" + signInTable + "' checked/created.");
                 // 未来可以在这里添加更多建表语句
+
+                stmt.execute(createPlayerTimersTableSQL);
+                plugin.getLogger().info("  -> Table '" + playerTimersTable + "' checked/created.");
+
+                stmt.execute(createPlayerRewardsTableSQL);
+                plugin.getLogger().info("  -> Table '" + playerRewardsTable + "' checked/created.");
             } catch (SQLException e) {
                 plugin.getLogger().error("Could not create database tables!", e);
             }
