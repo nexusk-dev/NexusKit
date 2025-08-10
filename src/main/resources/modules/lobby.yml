@@ -1,16 +1,24 @@
-# Configuration for the Lobby Module
-
-# Set to true to enable this module
 enabled: true
-
-# The main class of the module, required for loading
 module-class: "io.github.nexuskdev.nexuskits.modules.lobby.LobbyModule"
 
-# ----- Module-specific settings below -----
-
 # The name of the server to send players to (must match velocity.toml)
-target-server: "lobby"
+# 可以指定一个服务器，或者多个，如果多个则会随机选择一个
+# 示例: target-servers: [lobby1, lobby2]
+target-servers:
+  - "lobby"
 
+# 权限节点
+permission: "nexuskits.command.lobby"
+
+# 服务器限制：在这些服务器上禁用 /lobby 命令
+# 比如玩家已经在大厅了，就没必要再执行了
+disabled-servers:
+  - "lobby"
+
+# 消息配置 (支持 MiniMessage)
 messages:
-  success: "<green>Sending you to the lobby..."
-  no-permission: "<red>You do not have permission to use this command."
+  success: "<green>正在将你传送至大厅..."
+  already-in-lobby: "<yellow>你已经在大厅里了！"
+  no-permission: "<red>你没有权限执行此命令！"
+  no-console: "<red>该命令只能由玩家执行。"
+  server-not-found: "<red>找不到目标大厅服务器，请联系管理员！"
