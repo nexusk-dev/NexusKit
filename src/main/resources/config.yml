@@ -1,0 +1,20 @@
+# NexusKit Global Configuration
+# This file contains settings that affect the entire plugin, like database connections.
+# For module-specific settings, see the 'modules' folder which will be created on first run.
+
+# A global switch to enable or disable the entire plugin.
+enabled: true
+
+# Database settings
+database:
+  # Type of database to use. Options: "SQLITE", "MYSQL"
+  type: "SQLITE"
+
+  # Settings for MySQL (only used if type is "MYSQL")
+  mysql:
+    host: "localhost"
+    port: 3306
+    database: "nexuskits"
+    username: "user"
+    password: "password"
+    properties: "?autoReconnect=true&useSSL=false"

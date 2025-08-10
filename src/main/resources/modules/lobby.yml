@@ -1,0 +1,16 @@
+# Configuration for the Lobby Module
+
+# Set to true to enable this module
+enabled: true
+
+# The main class of the module, required for loading
+module-class: "io.github.nexuskdev.nexuskits.modules.lobby.LobbyModule"
+
+# ----- Module-specific settings below -----
+
+# The name of the server to send players to (must match velocity.toml)
+target-server: "lobby"
+
+messages:
+  success: "<green>Sending you to the lobby..."
+  no-permission: "<red>You do not have permission to use this command."
