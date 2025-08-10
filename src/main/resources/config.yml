@@ -10,11 +10,13 @@ database:
   # Type of database to use. Options: "SQLITE", "MYSQL"
   type: "SQLITE"
 
+  table-prefix: "nexuskits_"
+
   # Settings for MySQL (only used if type is "MYSQL")
   mysql:
     host: "localhost"
     port: 3306
-    database: "nexuskits"
+    database: "nexusk"
     username: "user"
     password: "password"
     properties: "?autoReconnect=true&useSSL=false"

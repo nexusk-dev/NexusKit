@@ -1,7 +1,13 @@
 enabled: true
 module-class: "io.github.nexuskdev.nexuskits.modules.signin.SignInModule"
 
+disabled-servers:
+  - "lobby"
+
 # 签到奖励配置 (将在未来实现)
 rewards:
-  7: "lp user {player} parent set supporter"
-  30: "lp user {player} parent set veteran"
+  daily:
+    - "eco give {player} 100"
+  milestones:
+    1: # 把里程碑设为1天，方便首次签到就测试
+      - "say {player} reached a milestone!"

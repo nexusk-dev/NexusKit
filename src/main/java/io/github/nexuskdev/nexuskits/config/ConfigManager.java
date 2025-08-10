@@ -118,6 +118,15 @@ public class ConfigManager {
     // --- 公开的 Getter 方法 ---
 
     /**
+     * 获取指定模块的配置。
+     * @param moduleName 模块名 (例如 "signin")
+     * @return 模块配置的 Map，如果不存在则返回一个空的 Map。
+     */
+    public Map<String, Object> getModuleConfig(String moduleName) { // <--- 新增方法
+        return moduleConfigs.getOrDefault(moduleName, Collections.emptyMap());
+    }
+
+    /**
      * 获取主配置。
      * @return 主配置的 Map 视图。
      */

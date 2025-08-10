@@ -8,7 +8,7 @@ import com.velocitypowered.api.plugin.annotation.DataDirectory;
 import com.velocitypowered.api.proxy.ProxyServer;
 import org.slf4j.Logger;
 import java.nio.file.Path;
-
+import com.velocitypowered.api.proxy.messages.MinecraftChannelIdentifier;
 import io.github.nexuskdev.nexuskits.config.ConfigManager;
 import io.github.nexuskdev.nexuskits.modules.NexusModule;
 import com.velocitypowered.api.event.proxy.ProxyShutdownEvent; // <--- 新增 import
@@ -36,6 +36,7 @@ public class NexusKit {
 
     private final List<NexusModule> loadedModules = new ArrayList<>();
 
+    public static final MinecraftChannelIdentifier NEXUS_CHANNEL = MinecraftChannelIdentifier.create("nexuskits", "main");
     // @Inject 是 Velocity 的依赖注入特性
     // 它会自动为我们提供 ProxyServer, Logger 等核心对象的实例
     @Inject
@@ -62,6 +63,10 @@ public class NexusKit {
             logger.error("配置文件加载失败！插件将不会启用。");
             return; // 加载失败则中止插件启动
         }
+
+        // 注册插件消息通道
+        server.getChannelRegistrar().register(NEXUS_CHANNEL);
+        logger.info("Registered plugin message channel: " + NEXUS_CHANNEL.getId());
 
         // 2. 初始化数据库连接
         this.databaseManager = new DatabaseManager(this);

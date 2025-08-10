@@ -20,8 +20,12 @@ import java.util.Map;
 public class DatabaseManager {
 
     private final NexusKit plugin;
+
     private final ConfigManager configManager;
     private HikariDataSource dataSource;
+
+    private DatabaseType databaseType;
+    private String tablePrefix;
 
     public DatabaseManager(NexusKit plugin) {
         this.plugin = plugin;
@@ -35,10 +39,13 @@ public class DatabaseManager {
         plugin.getLogger().info("Initializing database connection...");
         Map<String, Object> dbConfig = (Map<String, Object>) configManager.getMainConfig().get("database");
         String dbType = (String) dbConfig.getOrDefault("type", "SQLITE");
+        this.tablePrefix = (String) dbConfig.getOrDefault("table-prefix", "");
+        plugin.getLogger().info("Database table prefix set to: '" + this.tablePrefix + "'"); // <--- 添加这行日志
 
         HikariConfig config = new HikariConfig();
 
         if ("MYSQL".equalsIgnoreCase(dbType)) {
+            this.databaseType = DatabaseType.MYSQL; // <--- 修正问题的关键！
             plugin.getLogger().info("Using MySQL database.");
             Map<String, Object> mysqlConfig = (Map<String, Object>) dbConfig.get("mysql");
             config.setDriverClassName("com.mysql.cj.jdbc.Driver");
@@ -101,7 +108,8 @@ public class DatabaseManager {
     public void createTables() {
         // 这是我们将用来创建数据表的 SQL 语句。
         // 我们为每个模块的数据表使用前缀，以保持整洁。
-        String createSignInTableSQL = "CREATE TABLE IF NOT EXISTS nexuskits_signin (" +
+        String signInTable = getTableName("signin");
+        String createSignInTableSQL = "CREATE TABLE IF NOT EXISTS " + signInTable + " (" +
                 "uuid VARCHAR(36) PRIMARY KEY NOT NULL," +
                 "username VARCHAR(16) NOT NULL," +
                 "last_signin_date DATE NOT NULL," +
@@ -114,11 +122,19 @@ public class DatabaseManager {
             try (Connection conn = getConnection(); Statement stmt = conn.createStatement()) {
                 plugin.getLogger().info("Creating database tables if they don't exist...");
                 stmt.execute(createSignInTableSQL);
-                plugin.getLogger().info("  -> Table 'nexuskits_signin' checked/created.");
+                plugin.getLogger().info("  -> Table '" + signInTable + "' checked/created.");
                 // 未来可以在这里添加更多建表语句
             } catch (SQLException e) {
                 plugin.getLogger().error("Could not create database tables!", e);
             }
         }).schedule();
+    }
+
+    public DatabaseType getDatabaseType() {
+        return this.databaseType;
+    }
+
+    public String getTableName(String baseTableName) { // <--- 新增的工具方法
+        return this.tablePrefix + baseTableName;
     }
 }

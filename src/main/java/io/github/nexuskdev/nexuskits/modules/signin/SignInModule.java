@@ -19,6 +19,11 @@ public class SignInModule implements NexusModule {
                 plugin.getServer().getCommandManager().metaBuilder("signin").build(),
                 new SignInCommand(plugin, this)
         );
+        // 注册管理员命令
+        plugin.getServer().getCommandManager().register(
+                plugin.getServer().getCommandManager().metaBuilder("signinadmin").build(),
+                new SignInAdminCommand(plugin, this)
+        );
     }
 
     @Override
